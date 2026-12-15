@@ -30,10 +30,9 @@ export const submitEnquiry = createServerFn({ method: "POST" })
     const { verifyCaptcha } = await import("./turnstile.server");
     await verifyCaptcha(data.captchaToken, callerIp());
 
-    const { createPublicClient } = await import("./supabase-public.server");
-    const supabase = createPublicClient();
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    const { error } = await supabase.from("contact_submissions").insert({
+    const { error } = await supabaseAdmin.from("contact_submissions").insert({
       name: data.name,
       phone: data.phone,
       email: data.email ? data.email : null,
