@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -24,6 +24,7 @@ export type Database = {
           phone: string
           status: Database["public"]["Enums"]["submission_status"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -54,6 +55,7 @@ export type Database = {
           product_name_snapshot: string
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -98,6 +100,7 @@ export type Database = {
           order_id: string
           status: Database["public"]["Enums"]["order_status"]
         }
+        ComputedFields: never
         Insert: {
           changed_by?: string | null
           created_at?: string
@@ -142,12 +145,13 @@ export type Database = {
           tracking_token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_email?: string | null
           customer_name: string
           customer_phone: string
-          customer_phone_normalized?: string | null
+          customer_phone_normalized?: never
           id?: string
           order_number?: string
           payment_method?: Database["public"]["Enums"]["payment_method"]
@@ -164,7 +168,7 @@ export type Database = {
           customer_email?: string | null
           customer_name?: string
           customer_phone?: string
-          customer_phone_normalized?: string | null
+          customer_phone_normalized?: never
           id?: string
           order_number?: string
           payment_method?: Database["public"]["Enums"]["payment_method"]
@@ -192,6 +196,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -227,6 +232,7 @@ export type Database = {
           id: string
           identifier: string
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           created_at?: string
@@ -251,6 +257,7 @@ export type Database = {
           quote: string
           rating: number
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -278,6 +285,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -314,7 +322,7 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
-      next_order_number: { Args: never; Returns: string }
+      next_order_number: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       app_role: "admin" | "staff"
